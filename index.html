@@ -1,21 +1,91 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>미술 뉴스레터</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<title>suddenly i see.</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Space+Grotesk:wght@400;500;700&display=swap">
+<style>
+body { margin:0; background:#F0F0EB; color:#171717; }
+#subscribe-panel[hidden] { display:none !important; }
+@media (max-width:620px) {
+  .wc-brand { font-size:48px !important; line-height:52px !important; }
+}
+</style>
 </head>
-<body style="margin:0;background:#fff;color:#181818;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+<body style="margin:0;background:#F0F0EB;color:#171717;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#F0F0EB" style="width:100%;background:#F0F0EB;"><tr>
 <td align="center" style="padding:28px 12px 40px;">
-<table role="presentation" width="640" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:640px;background:#fff;border:1px solid #ececec;border-radius:18px;">
-<tr><td style="padding:18px 28px 0;font-family:Pretendard,Inter,Arial,sans-serif;">
+<table role="presentation" width="640" cellpadding="0" cellspacing="0" border="0" bgcolor="#F0F0EB" style="width:100%;max-width:640px;background:#F0F0EB;border:1px solid #e0e0d8;border-radius:18px;">
+<tr><td style="padding:18px 28px 0;">
 <table role="presentation" width="100%"><tr>
-<td style="font-size:12px;letter-spacing:0.14em;">ART NEWSLETTER</td>
-<td align="right" style="font-size:12px;letter-spacing:0.08em;">
-<a href="./" style="color:#2444D8;text-decoration:none;margin-left:14px;">TODAY</a>
-<a href="archive/" style="color:#181818;text-decoration:none;margin-left:14px;">ARCHIVE</a>
-<a href="#subscribe" style="color:#2444D8;text-decoration:none;margin-left:14px;">SUBSCRIBE ↗</a>
+<td style="font-family:'Space Grotesk', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif;font-size:15px;line-height:18px;font-weight:700;letter-spacing:-0.04em;color:#171717;">suddenly i see.</td>
+<td align="right" style="font-family:'Space Grotesk', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif;font-size:12px;line-height:16px;letter-spacing:0.08em;">
+<a href="./" style="color:#2444D8;text-decoration:none;margin-left:14px;font-weight:500;">TODAY</a>
+<a href="archive/" style="color:#171717;text-decoration:none;margin-left:14px;font-weight:500;">ARCHIVE</a>
+<button type="button" id="nav-subscribe" aria-expanded="false" aria-controls="subscribe-panel" style="appearance:none;-webkit-appearance:none;background:transparent;border:0;padding:0;margin:0 0 0 14px;font-family:'Space Grotesk', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif;font-size:12px;line-height:16px;letter-spacing:0.08em;font-weight:500;color:#2444D8;cursor:pointer;">SUBSCRIBE</button>
 </td></tr></table>
+<div id="subscribe-panel" hidden style="margin:12px 0 0;padding:14px 16px 12px;background:rgba(255,255,255,0.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(23,23,23,0.1);"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="font-family:'IBM Plex Mono', Pretendard, ui-monospace, monospace;font-size:11px;line-height:14px;letter-spacing:0.14em;color:#2444D8;">SUBSCRIBE</td><td align="right"><button type="button" id="subscribe-close" aria-label="닫기" style="appearance:none;-webkit-appearance:none;background:transparent;border:0;padding:0;font-family:Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif;font-size:18px;line-height:18px;color:#5c5c56;cursor:pointer;">×</button></td></tr></table><p style="margin:8px 0 0;font-family:Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif;font-size:14px;line-height:20px;font-weight:400;color:#171717;">국내외 주요 미술 소식을 이메일로 만나보세요.</p><form id="signup-nav" method="post" action="" data-signup-live="0" style="margin:12px 0 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="padding:0;"><input name="email" type="email" autocomplete="email" inputmode="email" placeholder="Your email address" style="width:280px;max-width:62vw;height:40px;padding:0 12px;border:1px solid #d7d7d0;background:#ffffff;color:#171717;font-family:Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif;font-size:14px;font-weight:400;box-sizing:border-box;"></td><td style="padding:0;"><button type="submit" style="height:40px;padding:0 16px;border:0;background:#2444D8;color:#ffffff;font-family:Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif;font-size:13px;font-weight:500;cursor:pointer;">구독 신청 →</button></td></tr></table><p class="signup-msg" style="margin:8px 0 0;min-height:18px;font-family:Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif;font-size:13px;line-height:18px;font-weight:400;color:#171717;"></p></form></div>
 </td></tr>
-<tr><td style="padding:28px 44px 36px;font-family:Pretendard,Inter,Arial,sans-serif;"><p style="margin:8px 0 0;font-family:Pretendard,Inter,Arial,sans-serif;font-size:46px;line-height:52px;font-weight:600;">미술 뉴스레터</p><p style="margin:10px 0 0;font-family:Georgia,serif;font-style:italic;color:#6f6f6f;">Exhibitions · Auctions · Market · Museums</p><p style="margin:28px 0 0;font-family:Pretendard,Inter,Arial,sans-serif;color:#6f6f6f;">오늘의 호는 첫 메일 발송과 함께 이 페이지에 올라옵니다.</p></td></tr>
-</table></td></tr></table></body></html>
+<tr><td style="padding:28px 44px 28px;"><p style="margin:0;font-family:'IBM Plex Mono', Pretendard, ui-monospace, monospace;font-size:12px;line-height:18px;font-weight:400;color:#171717;">[suddenly i see.] 미술과 시각문화 | 2026.12.06</p><h1 class="wc-brand" style="margin:16px 0 0;font-family:'Space Grotesk', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif;font-size:54px;line-height:58px;font-weight:700;letter-spacing:-0.05em;color:#171717;">suddenly i see.</h1><p style="margin:12px 0 0;font-family:'Space Grotesk', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif;font-size:16px;line-height:22px;font-weight:400;color:#171717;">Notes on Contemporary Art &amp; Visual Culture</p><p style="margin:8px 0 0;font-family:Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif;font-size:15px;line-height:22px;font-weight:400;color:#171717;">동시대 미술과 시각문화의 새로운 흐름을 읽다.</p><p style="margin:28px 0 0;font-family:Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif;font-size:14px;line-height:22px;font-weight:400;color:#5c5c56;">아직 발행된 호가 없습니다.</p></td></tr>
+<tr><td style="padding:22px 44px 20px;background:#E4E4DC;"><p style="margin:0;font-family:'IBM Plex Mono', Pretendard, ui-monospace, monospace;font-size:11px;line-height:14px;letter-spacing:0.14em;color:#2444D8;">SUBSCRIBE</p><p style="margin:8px 0 0;font-family:Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif;font-size:14px;line-height:20px;font-weight:400;color:#171717;">국내외 주요 미술 소식을 이메일로 만나보세요.</p><form id="signup-bottom" method="post" action="" data-signup-live="0" style="margin:12px 0 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="padding:0;"><input name="email" type="email" autocomplete="email" inputmode="email" placeholder="Your email address" style="width:280px;max-width:62vw;height:40px;padding:0 12px;border:1px solid #d7d7d0;background:#ffffff;color:#171717;font-family:Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif;font-size:14px;font-weight:400;box-sizing:border-box;"></td><td style="padding:0;"><button type="submit" style="height:40px;padding:0 16px;border:0;background:#2444D8;color:#ffffff;font-family:Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif;font-size:13px;font-weight:500;cursor:pointer;">구독 신청 →</button></td></tr></table><p class="signup-msg" style="margin:8px 0 0;min-height:18px;font-family:Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif;font-size:13px;line-height:18px;font-weight:400;color:#171717;"></p></form><p style="margin:14px 0 0;font-family:Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif;font-size:11px;line-height:16px;color:#5c5c56;">© 2026 suddenly i see. All rights reserved.</p></td></tr>
+</table></td></tr></table>
+<script>
+function setSubscribeOpen(open) {
+  var panel = document.getElementById('subscribe-panel');
+  var toggle = document.getElementById('nav-subscribe');
+  if (!panel) return;
+  if (open) panel.removeAttribute('hidden');
+  else panel.setAttribute('hidden', '');
+  if (toggle) toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (open) {
+    var input = panel.querySelector('input[name="email"]');
+    if (input) input.focus();
+  }
+}
+document.addEventListener('DOMContentLoaded', function () {
+  var toggle = document.getElementById('nav-subscribe');
+  var closeBtn = document.getElementById('subscribe-close');
+  if (toggle) {
+    toggle.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      var panel = document.getElementById('subscribe-panel');
+      setSubscribeOpen(!panel || panel.hasAttribute('hidden'));
+    });
+  }
+  if (closeBtn) {
+    closeBtn.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      setSubscribeOpen(false);
+    });
+  }
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') setSubscribeOpen(false);
+  });
+  var code = '';
+  try { code = new URLSearchParams(window.location.search).get('msg') || ''; } catch (e) {}
+  var text = '';
+  if (code === 'ok') text = '신청되었습니다.';
+  else if (code === 'duplicate') text = '이미 신청된 이메일입니다.';
+  else if (code === 'invalid' || code === 'error') text = '이메일 주소를 확인해 주세요.';
+  var notes = document.querySelectorAll('.signup-msg');
+  for (var i = 0; i < notes.length; i++) notes[i].textContent = text;
+  var forms = document.querySelectorAll('form[id^="signup-"]');
+  for (var f = 0; f < forms.length; f++) {
+    forms[f].addEventListener('submit', function (ev) {
+      var input = ev.target.querySelector('input[name="email"]');
+      var value = input ? String(input.value || '').replace(/^\s+|\s+$/g, '') : '';
+      var msg = ev.target.querySelector('.signup-msg');
+      if (!value) { ev.preventDefault(); if (msg) msg.textContent = ''; return; }
+      if (!/^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$/.test(value)) {
+        ev.preventDefault();
+        if (msg) msg.textContent = '이메일 주소를 확인해 주세요.';
+        return;
+      }
+      if (ev.target.getAttribute('data-signup-live') !== '1') {
+        ev.preventDefault();
+        if (msg) msg.textContent = '';
+      }
+    });
+  }
+});
+</script>
+</body></html>
