@@ -46,7 +46,7 @@
 
 
 <!DOCTYPE html>
-<html lang="ko" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" data-track-url="https://script.google.com/macros/s/AKfycbxqu_QnX3e7NEakt-k4yTePrU6wm_GHrbYa869zKY824iqR_CAfuvsQNzgZTIhRAdda2g/exec" data-track-live="1" data-issue-date="2026-12-26" data-page-kind="archive">
+<html lang="ko" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" data-track-url="" data-track-live="0" data-issue-date="2026-12-26" data-page-kind="archive">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -231,7 +231,7 @@
                   </table>
                   <p style="margin:8px 0 0 0; font-family:Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif; font-size:14px; line-height:20px; font-weight:400; color:#171717;">국내외 주요 미술 소식을 이메일로 만나보세요.</p>
                   
-              <form id="signup-nav" method="post" action="https://script.google.com/macros/s/AKfycbxqu_QnX3e7NEakt-k4yTePrU6wm_GHrbYa869zKY824iqR_CAfuvsQNzgZTIhRAdda2g/exec" data-signup-live="1" target="signup-result-frame" style="margin:12px 0 0 0;">
+              <form id="signup-nav" method="post" action="" data-signup-live="0" target="signup-result-frame" style="margin:12px 0 0 0;">
                 <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
                   <td style="padding:0;">
                     <input name="email" type="email" autocomplete="email" inputmode="email" placeholder="Your email address" style="width:280px; max-width:62vw; height:40px; padding:0 12px; border:1px solid #d7d7d0; border-radius:0; background:#ffffff; color:#171717; font-family:Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif; font-size:14px; font-weight:400; box-sizing:border-box;" />
@@ -283,7 +283,7 @@
               <p style="margin:0; font-family:'IBM Plex Mono', Pretendard, ui-monospace, monospace; font-size:11px; line-height:14px; letter-spacing:0.14em; font-weight:400; color:#2444D8;">SUBSCRIBE</p>
               <p style="margin:8px 0 0 0; font-family:Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif; font-size:14px; line-height:20px; font-weight:400; color:#171717;">국내외 주요 미술 소식을 이메일로 만나보세요.</p>
               
-              <form id="signup-bottom" method="post" action="https://script.google.com/macros/s/AKfycbxqu_QnX3e7NEakt-k4yTePrU6wm_GHrbYa869zKY824iqR_CAfuvsQNzgZTIhRAdda2g/exec" data-signup-live="1" target="signup-result-frame" style="margin:12px 0 0 0;">
+              <form id="signup-bottom" method="post" action="" data-signup-live="0" target="signup-result-frame" style="margin:12px 0 0 0;">
                 <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
                   <td style="padding:0;">
                     <input name="email" type="email" autocomplete="email" inputmode="email" placeholder="Your email address" style="width:280px; max-width:62vw; height:40px; padding:0 12px; border:1px solid #d7d7d0; border-radius:0; background:#ffffff; color:#171717; font-family:Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif; font-size:14px; font-weight:400; box-sizing:border-box;" />
@@ -299,9 +299,7 @@
           </tr>
           <tr>
             <td class="wc-pad" style="padding:14px 14px 8px 14px;">
-              <p style="margin:0; font-family:Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif; font-size:11px; line-height:16px; font-weight:400; color:#5c5c56;">© 2026 suddenly i see. All rights reserved.</p>
-              <p id="sis-quiet-stats" hidden style="margin:6px 0 0 0; font-family:Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif; font-size:11px; line-height:16px; font-weight:400; color:#8a8a84;"></p>
-              <p id="sis-quiet-total" hidden style="margin:2px 0 0 0; font-family:Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif; font-size:11px; line-height:16px; font-weight:400; color:#8a8a84;"></p>
+              <p style="margin:0; font-family:Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif; font-size:11px; line-height:16px; font-weight:400; color:#5c5c56;">© 2026 suddenly i see. All rights reserved.<span id="sis-quiet-stats" hidden style="font-weight:400; color:#8a8a84;"></span></p>
             </td>
           </tr>
 
@@ -519,18 +517,15 @@ document.addEventListener('click', function (ev) {
     sisTrackArticleClick(a);
   } catch (e) {}
 }, true);
-function sisFillQuietLine(id, views, clicks, label) {
-  var el = document.getElementById(id);
+function sisFillTodaySuffix(views) {
+  var el = document.getElementById('sis-quiet-stats');
   if (!el) return;
-  if (views <= 0 && clicks <= 0) {
+  if (views <= 0) {
     el.textContent = '';
     el.setAttribute('hidden', '');
     return;
   }
-  var parts = [];
-  if (views > 0) parts.push(label + ' ' + String(views));
-  if (clicks > 0) parts.push('클릭 ' + String(clicks));
-  el.textContent = parts.join(' · ');
+  el.textContent = ' | today ' + String(views);
   el.removeAttribute('hidden');
 }
 function sisArticleStatNode(url) {
@@ -579,11 +574,7 @@ function sisApplyArticleStats(articles) {
 function sisApplyQuietStats(data) {
   try {
     var views = parseInt(data && data.page_views, 10) || 0;
-    var clicks = parseInt(data && data.article_clicks, 10) || 0;
-    sisFillQuietLine('sis-quiet-stats', views, clicks, '오늘');
-    var totalViews = parseInt(data && data.total_page_views, 10) || 0;
-    var totalClicks = parseInt(data && data.total_article_clicks, 10) || 0;
-    sisFillQuietLine('sis-quiet-total', totalViews, totalClicks, '전체');
+    sisFillTodaySuffix(views);
     sisApplyArticleStats(data && data.articles);
   } catch (e) {}
 }
