@@ -428,7 +428,7 @@
           </tr>
           <tr>
             <td class="wc-pad" style="padding:14px 14px 8px 14px;">
-              <p style="margin:0; font-family:Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif; font-size:11px; line-height:16px; font-weight:400; color:#5c5c56;">© 2026 suddenly i see. All rights reserved.</p><p id="sis-quiet-stats" hidden style="margin:6px 0 0 0;font-family:Pretendard,'Apple SD Gothic Neo','Malgun Gothic',Arial,sans-serif;font-size:11px;line-height:16px;font-weight:400;color:#8a8a84;"></p>
+              <p style="margin:0; font-family:Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif; font-size:11px; line-height:16px; font-weight:400; color:#5c5c56;">© 2026 suddenly i see. All rights reserved.</p><p id="sis-quiet-stats" hidden style="margin:6px 0 0 0;font-family:Pretendard,'Apple SD Gothic Neo','Malgun Gothic',Arial,sans-serif;font-size:11px;line-height:16px;font-weight:400;color:#8a8a84;"></p><p id="sis-quiet-total" hidden style="margin:2px 0 0 0;font-family:Pretendard,'Apple SD Gothic Neo','Malgun Gothic',Arial,sans-serif;font-size:11px;line-height:16px;font-weight:400;color:#8a8a84;"></p>
             </td>
           </tr>
 
@@ -543,6 +543,46 @@ function sisSendEvent(fields) {
     if (!posted) sisGetBeacon(endpoint, encoded);
   } catch (e) {}
 }
+function sisUaClass() {
+  try {
+    var ua = String(navigator.userAgent || '');
+    if (/iPad|Tablet|PlayBook|Silk/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) return 'tablet';
+    if (/Mobi|Android|iPhone|iPod/i.test(ua)) return 'mobile';
+    return 'desktop';
+  } catch (e) {
+    return '';
+  }
+}
+function sisScreenClass() {
+  try {
+    var width = Number(window.innerWidth || 0);
+    if (!width) return '';
+    if (width < 600) return 'small';
+    if (width < 1024) return 'medium';
+    return 'large';
+  } catch (e) {
+    return '';
+  }
+}
+function sisReferrer() {
+  try {
+    var raw = String(document.referrer || '');
+    if (!raw) return '';
+    var link = document.createElement('a');
+    link.href = raw;
+    if (link.protocol !== 'http:' && link.protocol !== 'https:') return '';
+    return String(link.protocol + '//' + link.host + (link.pathname || ''));
+  } catch (e) {
+    return '';
+  }
+}
+function sisLanguage() {
+  try {
+    return String(navigator.language || '').slice(0, 16);
+  } catch (e) {
+    return '';
+  }
+}
 function sisBaseFields(eventName) {
   var ctx = sisPageContext();
   return {
@@ -556,7 +596,11 @@ function sisBaseFields(eventName) {
     source: '',
     seq: '',
     visitor_id: sisVisitorId(),
-    client_ts: (new Date()).toISOString()
+    client_ts: (new Date()).toISOString(),
+    ua_class: sisUaClass(),
+    referrer: sisReferrer(),
+    language: sisLanguage(),
+    screen_class: sisScreenClass()
   };
 }
 function sisTrackPageView() {
@@ -603,22 +647,72 @@ document.addEventListener('click', function (ev) {
     sisTrackArticleClick(a);
   } catch (e) {}
 }, true);
+function sisFillQuietLine(id, views, clicks, label) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  if (views <= 0 && clicks <= 0) {
+    el.textContent = '';
+    el.setAttribute('hidden', '');
+    return;
+  }
+  var parts = [];
+  if (views > 0) parts.push(label + ' ' + String(views));
+  if (clicks > 0) parts.push('클릭 ' + String(clicks));
+  el.textContent = parts.join(' · ');
+  el.removeAttribute('hidden');
+}
+function sisArticleStatNode(url) {
+  var marked = document.querySelectorAll('[data-article-stat]');
+  var m;
+  for (m = 0; m < marked.length; m++) {
+    if (marked[m].getAttribute('data-article-stat') === url) return marked[m];
+  }
+  var links = document.querySelectorAll('a.wc-title');
+  var i;
+  for (i = 0; i < links.length; i++) {
+    var href = links[i].getAttribute('data-article-url') || links[i].getAttribute('href') || '';
+    if (href !== url) continue;
+    var cell = links[i].parentNode;
+    if (!cell) return null;
+    var metas = cell.querySelectorAll('div');
+    var meta = metas.length ? metas[metas.length - 1] : null;
+    if (!meta) return null;
+    var span = document.createElement('span');
+    span.className = 'sis-article-stat';
+    span.setAttribute('data-article-stat', url);
+    span.setAttribute('hidden', '');
+    span.style.cssText = 'margin:0 0 0 8px;font-family:Pretendard,Apple SD Gothic Neo,Malgun Gothic,Arial,sans-serif;font-size:11px;line-height:16px;font-weight:400;color:#8a8a84;';
+    meta.appendChild(span);
+    return span;
+  }
+  return null;
+}
+function sisApplyArticleStats(articles) {
+  if (!articles) return;
+  var url;
+  for (url in articles) {
+    if (!Object.prototype.hasOwnProperty.call(articles, url)) continue;
+    var clicks = parseInt(articles[url], 10) || 0;
+    var node = sisArticleStatNode(url);
+    if (!node) continue;
+    if (clicks <= 0) {
+      node.textContent = '';
+      node.setAttribute('hidden', '');
+      continue;
+    }
+    node.textContent = '클릭 ' + String(clicks);
+    node.removeAttribute('hidden');
+  }
+}
 function sisApplyQuietStats(data) {
   try {
-    var el = document.getElementById('sis-quiet-stats');
-    if (!el) return;
     var views = parseInt(data && data.page_views, 10) || 0;
     var clicks = parseInt(data && data.article_clicks, 10) || 0;
-    if (views <= 0 && clicks <= 0) {
-      el.textContent = '';
-      el.setAttribute('hidden', '');
-      return;
-    }
-    var parts = [];
-    if (views > 0) parts.push('오늘 ' + String(views));
-    if (clicks > 0) parts.push('클릭 ' + String(clicks));
-    el.textContent = parts.join(' · ');
-    el.removeAttribute('hidden');
+    sisFillQuietLine('sis-quiet-stats', views, clicks, '오늘');
+    var totalViews = parseInt(data && data.total_page_views, 10) || 0;
+    var totalClicks = parseInt(data && data.total_article_clicks, 10) || 0;
+    sisFillQuietLine('sis-quiet-total', totalViews, totalClicks, '전체');
+    sisApplyArticleStats(data && data.articles);
   } catch (e) {}
 }
 function sisLoadQuietStats() {
