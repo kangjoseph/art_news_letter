@@ -797,11 +797,7 @@ function sisApplyQuietStats(data) {
     var views = parseInt(data && data.page_views, 10) || 0;
     sisFillTodaySuffix(views);
     sisApplyArticleStats(data && data.articles);
-    var ctx = sisPageContext();
-    var postings = (data && data.postings) || {};
-    var day = String(ctx.issue_date || '');
-    var visits = parseInt(postings[day], 10) || 0;
-    sisFillPostingVisits(visits);
+    sisFillPostingVisits(views);
   } catch (e) {}
 }
 function sisLoadQuietStats() {
