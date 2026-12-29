@@ -45,7 +45,7 @@
 
 
 <!DOCTYPE html>
-<html data-issue-date="2026-12-13" data-track-live="1" data-track-url="https://script.google.com/macros/s/AKfycbxqu_QnX3e7NEakt-k4yTePrU6wm_GHrbYa869zKY824iqR_CAfuvsQNzgZTIhRAdda2g/exec" lang="ko" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<html data-issue-date="2026-12-13" data-track-live="0" data-track-url="" lang="ko" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -836,7 +836,7 @@ document.addEventListener('click', function (ev) {
     sisTrackArticleClick(a);
   } catch (e) {}
 }, true);
-function sisFillTodaySuffix(views) {
+function sisFillVisitSuffix(views) {
   var el = document.getElementById('sis-quiet-stats');
   if (!el) return;
   if (views <= 0) {
@@ -844,10 +844,17 @@ function sisFillTodaySuffix(views) {
     el.setAttribute('hidden', '');
     return;
   }
-  el.textContent = ' | today ' + String(views);
+  el.textContent = ' | visits ' + String(views);
   el.removeAttribute('hidden');
 }
-function sisFillPostingVisits(visits) {
+function sisPostingVisitCount(postings) {
+  var ctx = sisPageContext();
+  var day = String((ctx && ctx.issue_date) || '');
+  if (!postings || !day) return 0;
+  if (!Object.prototype.hasOwnProperty.call(postings, day)) return 0;
+  return parseInt(postings[day], 10) || 0;
+}
+function sisFillPostingVisits(postings) {
   var el = document.getElementById('sis-posting-stats');
   if (!el) return;
   var ctx = sisPageContext();
@@ -856,6 +863,7 @@ function sisFillPostingVisits(visits) {
     el.setAttribute('hidden', '');
     return;
   }
+  var visits = sisPostingVisitCount(postings);
   if (visits <= 0) {
     el.textContent = '';
     el.setAttribute('hidden', '');
@@ -909,10 +917,11 @@ function sisApplyArticleStats(articles) {
 }
 function sisApplyQuietStats(data) {
   try {
-    var views = parseInt(data && data.page_views, 10) || 0;
-    sisFillTodaySuffix(views);
+    var views = parseInt(data && data.total_page_views, 10) || 0;
+    if (views <= 0) views = parseInt(data && data.page_views, 10) || 0;
+    sisFillVisitSuffix(views);
     sisApplyArticleStats(data && data.articles);
-    sisFillPostingVisits(views);
+    sisFillPostingVisits(data && data.postings);
   } catch (e) {}
 }
 function sisLoadQuietStats() {
